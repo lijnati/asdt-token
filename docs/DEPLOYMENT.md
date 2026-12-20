@@ -87,3 +87,26 @@ These values are public. Don't use an RPC URL that embeds a key unless the key i
 - Project `asdt-token-web`, live at https://asdt-token-web.vercel.app
 - Root Directory `web`, framework Next.js, Node 22.x
 - Production and Preview environment variables match `web/.env.production`: `NEXT_PUBLIC_CHAIN`, `NEXT_PUBLIC_SEPOLIA_RPC_URL`, `NEXT_PUBLIC_ASDT_ADDRESS`, `NEXT_PUBLIC_ASDT_DEPLOY_BLOCK`, `NEXT_PUBLIC_LOG_BLOCK_RANGE`. All are public, and no secrets are stored in Vercel.
+
+## Token factory
+
+Deploy and verify from the same machine you used for ASDT, with the same keystore:
+
+```bash
+cd contracts
+npm run deploy:factory:sepolia      # writes deployments/factory-11155111.json
+npm run verify:factory:sepolia      # verifies ASDTTokenFactory
+```
+
+Once a first token has been created, verify the CommunityToken template too. After that, Etherscan auto-matches every later token, because they share identical bytecode:
+
+```bash
+npm run verify:factory:sepolia -- --token <token address>
+```
+
+Then set these two values in `web/.env.production` and in the Vercel project (Production and Preview), and redeploy:
+
+```
+NEXT_PUBLIC_FACTORY_ADDRESS=<factory address>
+NEXT_PUBLIC_FACTORY_DEPLOY_BLOCK=<deployment block>
+```

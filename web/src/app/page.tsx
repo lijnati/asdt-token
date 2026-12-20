@@ -37,7 +37,7 @@ export default function Landing() {
           <div className="flex items-center gap-1 sm:gap-2">
             <a href="#features" className="hidden rounded-lg px-3 py-2 text-sm text-ink-2 hover:text-ink sm:block">Features</a>
             <a href="#token" className="hidden rounded-lg px-3 py-2 text-sm text-ink-2 hover:text-ink sm:block">Token</a>
-            <a href="#start" className="hidden rounded-lg px-3 py-2 text-sm text-ink-2 hover:text-ink sm:block">Get started</a>
+            <a href="#create" className="hidden rounded-lg px-3 py-2 text-sm text-ink-2 hover:text-ink sm:block">Create</a>
             <Link href="/dashboard" className="ml-2 inline-flex h-9 items-center rounded-xl bg-ink px-4 text-[13px] font-medium text-canvas hover:bg-white">
               Launch app
             </Link>
@@ -114,6 +114,27 @@ export default function Landing() {
         </section>
 
         {/* Get started */}
+        <section id="create" className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+          <div className="grid items-center gap-8 rounded-3xl border border-line bg-surface p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent">Token studio</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Create your own token</h2>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-3">
+                Team members can launch a fixed-supply ERC-20 in one transaction — no code, no fee beyond gas. Every token is built from the same audited OpenZeppelin template.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/create" className="inline-flex h-11 items-center rounded-xl bg-ink px-5 text-sm font-medium text-canvas hover:bg-white">Create a token</Link>
+                <Link href="/tokens" className="inline-flex h-11 items-center rounded-xl border border-line-strong px-5 text-sm font-medium hover:border-ink-3">Browse tokens</Link>
+              </div>
+            </div>
+            <ul className="grid gap-3 text-sm text-ink-2">
+              {["Name, symbol, decimals & supply", "Whole supply minted to you — no mint function", "Shows up in the community gallery", "Full dashboard for every token"].map((t) => (
+                <li key={t} className="flex items-center gap-3 rounded-xl border border-line bg-surface-2 px-4 py-3"><span className="size-1.5 rounded-full bg-accent" />{t}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section id="start" className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
           <div className="grid gap-4 md:grid-cols-3">
             {STEPS.map((s) => (

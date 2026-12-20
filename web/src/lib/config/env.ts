@@ -41,6 +41,8 @@ export const env = {
   tokenAddressInvalid: Boolean(rawAddress) && !parseAddress(rawAddress),
   /** First block to scan for Transfer logs (the deployment block). */
   deployBlock: parseBlock(process.env.NEXT_PUBLIC_ASDT_DEPLOY_BLOCK),
+  factoryAddress: parseAddress(process.env.NEXT_PUBLIC_FACTORY_ADDRESS),
+  factoryDeployBlock: parseBlock(process.env.NEXT_PUBLIC_FACTORY_DEPLOY_BLOCK),
   /** Max block span per eth_getLogs request (public RPCs often cap this). */
   logBlockRange: parsePositiveInt(process.env.NEXT_PUBLIC_LOG_BLOCK_RANGE, 2_000n),
 } as const;

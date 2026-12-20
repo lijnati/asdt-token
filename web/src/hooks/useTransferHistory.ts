@@ -5,7 +5,8 @@ import type { Address, Hash } from "viem";
 import { usePublicClient } from "wagmi";
 
 import { env } from "@/lib/config/env";
-import { asdtContract, transferEvent } from "@/lib/contracts/asdt";
+
+import { transferEvent, useTokenContract } from "@/lib/contracts/token-context";
 
 export type TransferItem = {
   id: string;
@@ -32,24 +33,26 @@ const MAX_REQUESTS_PER_PAGE = 8;
  * the cursor lets the user keep loading older history on demand.
  */
 export function useTransferHistory() {
-  const client = usePublicClient({ chainId: asdtContract?.chainId });
+  const token = useTokenContract();
+  const client = usePublicClient({ chainId: token?.chainId });
 
   return useInfiniteQuery({
-    queryKey: ["asdt-transfers", asdtContract?.address, asdtContract?.chainId],
-    enabled: Boolean(client && asdtContract),
+    queryKey: ["token-transfers", token?.address, token?.chainId],
+    enabled: Boolean(client && token),
     initialPageParam: undefined as bigint | undefined,
     refetchInterval: 10_000,
     queryFn: async ({ pageParam }): Promise<Page> => {
-      if (!client || !asdtContract) throw new Error("Not configured");
+      if (!client || !token) throw new Error("Not configured");
       let to = pageParam ?? (await client.getBlockNumber());
-      const floor = env.deployBlock;
+      const floor = token.deployBlock;
+      const logBlockRange = env.logBlockRange;
       const items: TransferItem[] = [];
       let requests = 0;
 
       while (to >= floor && items.length < PAGE_SIZE && requests < MAX_REQUESTS_PER_PAGE) {
-        const from = to - env.logBlockRange + 1n > floor ? to - env.logBlockRange + 1n : floor;
+        const from = to - logBlockRange + 1n > floor ? to - logBlockRange + 1n : floor;
         const logs = await client.getLogs({
-          address: asdtContract.address,
+          address: token.address,
           event: transferEvent,
           fromBlock: from,
           toBlock: to,

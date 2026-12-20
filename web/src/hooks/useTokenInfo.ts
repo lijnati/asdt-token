@@ -2,7 +2,7 @@
 
 import { useBytecode, useReadContracts } from "wagmi";
 
-import { asdtContract } from "@/lib/contracts/asdt";
+import { useTokenContract } from "@/lib/contracts/token-context";
 
 export type TokenInfo = {
   name: string;
@@ -16,21 +16,22 @@ export type TokenInfo = {
  * (e.g. after restarting the local node) is reported instead of failing silently.
  */
 export function useTokenInfo() {
+  const token = useTokenContract();
   const code = useBytecode({
-    address: asdtContract?.address,
-    chainId: asdtContract?.chainId,
-    query: { enabled: Boolean(asdtContract) },
+    address: token?.address,
+    chainId: token?.chainId,
+    query: { enabled: Boolean(token) },
   });
   const deployed = Boolean(code.data && code.data !== "0x");
 
   const reads = useReadContracts({
     allowFailure: false,
-    contracts: asdtContract
+    contracts: token
       ? ([
-          { ...asdtContract, functionName: "name" },
-          { ...asdtContract, functionName: "symbol" },
-          { ...asdtContract, functionName: "decimals" },
-          { ...asdtContract, functionName: "totalSupply" },
+          { ...token, functionName: "name" },
+          { ...token, functionName: "symbol" },
+          { ...token, functionName: "decimals" },
+          { ...token, functionName: "totalSupply" },
         ] as const)
       : undefined,
     query: { enabled: deployed },
@@ -47,7 +48,7 @@ export function useTokenInfo() {
 
   return {
     info,
-    configured: Boolean(asdtContract),
+    configured: Boolean(token),
     deployed,
     isLoading: code.isLoading || (deployed && reads.isLoading),
     notDeployed: code.isSuccess && !deployed,

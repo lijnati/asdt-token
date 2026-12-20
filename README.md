@@ -24,6 +24,19 @@ An educational ERC-20 token and Web3 dashboard built by the **CSEC-ASTU Blockcha
 
 The production frontend config is committed in `web/.env.production` (public values only). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## Token studio (`/create`)
+
+Team members can create their own fixed-supply ERC-20 from the web app. No ASDT fee is charged; the only cost is gas.
+
+- **Contracts:** `ASDTTokenFactory` deploys a `CommunityToken`, a plain OpenZeppelin ERC-20 with no mint or burn. The whole supply goes to a recipient, which defaults to the creator. The factory checks name, symbol, decimals and supply (max 1,000,000,000 whole tokens) and keeps a registry (`getTokens`, `getTokensByCreator`, `isFactoryToken`).
+- **Pages:**
+  - `/create`: form with live preview, a review step, and a success screen with "Add to MetaMask".
+  - `/tokens`: gallery built from `TokenCreated` events, with an All/Mine filter.
+  - `/token/<address>`: the full dashboard for any token. It shows a badge for factory tokens and a warning for contracts the factory didn't create.
+- **Local:** `npm run deploy:factory:local` (in `contracts/`) writes the factory address into `web/.env.local`.
+- **Sepolia:** see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#token-factory). Until `NEXT_PUBLIC_FACTORY_ADDRESS` is set, `/create` shows "factory not configured".
+- **E2E:** `node web/e2e/create.cjs http://localhost:3000`
+
 ## Repository layout
 
 ```

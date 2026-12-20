@@ -77,9 +77,9 @@ export function WalletButton() {
         href="https://metamask.io/download/"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-9 items-center rounded-lg bg-ink px-3.5 text-[13px] font-medium text-canvas hover:bg-white"
+        className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-lg bg-ink px-3.5 text-[13px] font-medium text-canvas hover:bg-white"
       >
-        Install MetaMask
+        <span className="sm:hidden">Install</span><span className="hidden sm:inline">Install MetaMask</span>
       </a>
     );
   }

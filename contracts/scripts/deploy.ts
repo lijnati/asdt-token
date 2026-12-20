@@ -13,6 +13,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { network } from "hardhat";
+
+import { upsertEnv } from "./lib/env-file.js";
 import { formatUnits } from "viem";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -104,20 +106,4 @@ if (chainId === 31337) {
   console.log("  NEXT_PUBLIC_CHAIN=sepolia");
   console.log(`  NEXT_PUBLIC_ASDT_ADDRESS=${token.address}`);
   console.log(`  NEXT_PUBLIC_ASDT_DEPLOY_BLOCK=${record.blockNumber}`);
-}
-
-async function upsertEnv(file: string, values: Record<string, string>) {
-  let text = "";
-  try {
-    text = await readFile(file, "utf8");
-  } catch {
-    // file does not exist yet
-  }
-  const lines = text.split("\n").filter((l) => l.length > 0);
-  for (const [key, value] of Object.entries(values)) {
-    const idx = lines.findIndex((l) => l.startsWith(`${key}=`));
-    if (idx >= 0) lines[idx] = `${key}=${value}`;
-    else lines.push(`${key}=${value}`);
-  }
-  await writeFile(file, lines.join("\n") + "\n");
 }

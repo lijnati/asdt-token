@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef } from "react";
 import type { Address } from "viem";
 import { useWaitForTransactionReceipt, useWriteContract } from "wagmi";
 
-import { asdtContract } from "@/lib/contracts/asdt";
+import { useTokenContract } from "@/lib/contracts/token-context";
 import { describeError } from "@/lib/errors";
 
 export type TxStatus =
@@ -26,18 +26,19 @@ type Call =
  */
 export function useTokenTransaction(onConfirmed?: () => void) {
   const queryClient = useQueryClient();
+  const token = useTokenContract();
   const write = useWriteContract();
   const receipt = useWaitForTransactionReceipt({
     hash: write.data,
-    chainId: asdtContract?.chainId,
+    chainId: token?.chainId,
   });
 
   const submit = useCallback(
     (call: Call) => {
-      if (!asdtContract) return;
-      write.mutate({ ...asdtContract, ...call });
+      if (!token) return;
+      write.mutate({ ...token, ...call });
     },
-    [write],
+    [write, token],
   );
 
   const reset = useCallback(() => write.reset(), [write]);

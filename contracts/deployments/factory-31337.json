@@ -1,0 +1,10 @@
+{
+  "contract": "ASDTTokenFactory",
+  "network": "localhost",
+  "chainId": 31337,
+  "address": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+  "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "txHash": "0x0da9ab20936a989df83cd78d89e0037def91d65dc5397d2ec83f669533a0b0e2",
+  "blockNumber": 5,
+  "deployedAt": "2026-12-20T18:48:59.291Z"
+}

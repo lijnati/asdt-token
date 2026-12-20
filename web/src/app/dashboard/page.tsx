@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { Dashboard } from "@/components/Dashboard";
 import { Header } from "@/components/Header";
+import { TokenProvider } from "@/lib/contracts/token-context";
+import { env } from "@/lib/config/env";
 import { SiteFooter } from "@/components/SiteFooter";
 import { targetChain } from "@/lib/config/chains";
 
@@ -10,7 +12,7 @@ export const metadata: Metadata = { title: "Dashboard · ASDT" };
 export default function DashboardPage() {
   return (
     <>
-      <Header />
+      <Header active="/dashboard" />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -21,7 +23,9 @@ export default function DashboardPage() {
             </p>
           </div>
         </div>
-        <Dashboard />
+        <TokenProvider address={env.tokenAddress} deployBlock={env.deployBlock}>
+          <Dashboard asdt />
+        </TokenProvider>
       </main>
       <SiteFooter />
     </>

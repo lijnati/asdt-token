@@ -4,7 +4,7 @@ import type { TokenInfo } from "@/hooks/useTokenInfo";
 import { useTokenBalance } from "@/hooks/useTokenReads";
 import { useWalletState } from "@/hooks/useWalletState";
 import { addressExplorerUrl, targetChain } from "@/lib/config/chains";
-import { env } from "@/lib/config/env";
+import { useTokenContract } from "@/lib/contracts/token-context";
 import { formatTokenAmount } from "@/lib/token/amount";
 import { shortAddress } from "@/lib/token/address";
 
@@ -12,6 +12,7 @@ import { Card, CopyButton, Dot, ExternalLink, Skeleton } from "./ui/primitives";
 
 export function Overview({ info }: { info: TokenInfo | undefined }) {
   const { address, connected, wrongNetwork, ready, status } = useWalletState();
+  const token = useTokenContract();
   const balance = useTokenBalance(ready ? address : undefined);
 
   return (
@@ -69,14 +70,14 @@ export function Overview({ info }: { info: TokenInfo | undefined }) {
           <div className="col-span-2">
             <dt className="text-xs text-ink-3">Contract</dt>
             <dd className="mt-1 flex items-center gap-1 font-mono text-[13px] text-ink-2">
-              {env.tokenAddress ? (
+              {token ? (
                 <>
-                  {addressExplorerUrl(env.tokenAddress) ? (
-                    <ExternalLink href={addressExplorerUrl(env.tokenAddress)!}>{shortAddress(env.tokenAddress, 6)}</ExternalLink>
+                  {addressExplorerUrl(token.address) ? (
+                    <ExternalLink href={addressExplorerUrl(token.address)!}>{shortAddress(token.address, 6)}</ExternalLink>
                   ) : (
-                    <span>{shortAddress(env.tokenAddress, 6)}</span>
+                    <span>{shortAddress(token.address, 6)}</span>
                   )}
-                  <CopyButton value={env.tokenAddress} label="Copy contract address" />
+                  <CopyButton value={token.address} label="Copy contract address" />
                 </>
               ) : (
                 "Not configured"

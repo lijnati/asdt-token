@@ -14,7 +14,8 @@ import { Card, CardHeader, cx } from "./ui/primitives";
 
 const TABS = ["Send", "Approve"] as const;
 
-export function Dashboard() {
+/** Works for any ERC-20 provided by <TokenProvider>. `asdt` enables ASDT-specific setup banners. */
+export function Dashboard({ asdt = false }: { asdt?: boolean }) {
   const token = useTokenInfo();
   const [tab, setTab] = useState<(typeof TABS)[number]>("Send");
   const info = token.info;
@@ -22,7 +23,16 @@ export function Dashboard() {
   return (
     <div className="space-y-4">
       <WrongNetworkBanner />
-      <ConfigBanner notDeployed={token.notDeployed} />
+      {asdt ? (
+        <ConfigBanner notDeployed={token.notDeployed} />
+      ) : (
+        token.notDeployed && (
+          <div role="alert" className="rounded-2xl border border-bad/30 bg-bad/[0.06] px-4 py-3.5 text-[13px] text-ink-2">
+            <p className="font-medium text-ink">No contract at this address</p>
+            Nothing is deployed here on this network. Check the address.
+          </div>
+        )
+      )}
       {token.error && !token.notDeployed && (
         <div role="alert" className="rounded-xl border border-bad/30 bg-bad/[0.06] px-4 py-3 text-[13px] text-ink-2">
           Couldn&apos;t reach the network: {describeError(token.error)}
