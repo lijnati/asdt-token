@@ -8,7 +8,7 @@ export function cx(...parts: (string | false | null | undefined)[]) {
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <section className={cx("rounded-xl border border-line bg-surface", className)}>{children}</section>
+    <section className={cx("rounded-2xl border border-line bg-surface/80 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur-sm", className)}>{children}</section>
   );
 }
 
@@ -37,7 +37,7 @@ export function Button({ variant = "primary", size = "md", className, ...props }
         "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         "disabled:cursor-not-allowed disabled:opacity-50",
-        size === "md" ? "h-10 px-4 text-sm" : "h-8 px-3 text-[13px]",
+        size === "md" ? "h-11 rounded-xl px-4 text-sm" : "h-8 px-3 text-[13px]",
         variant === "primary" && "bg-ink text-canvas hover:bg-white",
         variant === "secondary" && "border border-line-strong bg-surface-2 text-ink hover:border-ink-3",
         variant === "ghost" && "text-ink-2 hover:bg-surface-2 hover:text-ink",
@@ -66,7 +66,7 @@ export function Field({ label, error, hint, trailing, id, className, ...props }:
       </div>
       <div
         className={cx(
-          "flex h-10 items-center rounded-lg border bg-canvas transition-colors focus-within:border-ink-3",
+          "flex h-11 items-center rounded-xl border bg-canvas/70 transition-all focus-within:border-accent/60 focus-within:ring-4 focus-within:ring-accent/10",
           error ? "border-bad/60" : "border-line-strong",
         )}
       >

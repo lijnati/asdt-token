@@ -20,7 +20,7 @@ async function open(browser, chainId, viewport, scale = 1) {
   await ctx.addInitScript(`window.__MOCK_WALLET__=${JSON.stringify({ rpc: RPC, account: rec.deployer, chainId })};\n${mock}`);
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.log("pageerror:", e.message));
-  await page.goto(BASE);
+  await page.goto(BASE + "/dashboard");
   return page;
 }
 

@@ -16,9 +16,10 @@ export function Overview({ info }: { info: TokenInfo | undefined }) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-5">
-      <Card className="relative overflow-hidden p-5 sm:p-6 lg:col-span-3">
-        <p className="text-[13px] text-ink-3">Your balance</p>
-        <div className="mt-3 flex items-baseline gap-2" data-testid="balance">
+      <Card className="relative overflow-hidden p-5 sm:p-7 lg:col-span-3">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/15 blur-3xl" />
+        <p className="relative text-[13px] text-ink-3">Your balance</p>
+        <div className="relative mt-3 flex items-baseline gap-2" data-testid="balance">
           {!ready ? (
             <span className="text-4xl font-semibold tracking-tight text-ink-3 sm:text-5xl">—</span>
           ) : balance.data === undefined || !info ? (
@@ -30,7 +31,10 @@ export function Overview({ info }: { info: TokenInfo | undefined }) {
           )}
           <span className="text-lg font-medium text-ink-3">{info?.symbol ?? "ASDT"}</span>
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
+        {ready && info && balance.data !== undefined && (
+          <SupplyShare balance={balance.data} supply={info.totalSupply} />
+        )}
+        <div className="relative mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
           <span className="inline-flex items-center gap-2 text-ink-2" data-testid="connection-status">
             <Dot tone={!connected ? "idle" : wrongNetwork ? "warn" : "ok"} />
             {!connected
@@ -81,6 +85,24 @@ export function Overview({ info }: { info: TokenInfo | undefined }) {
           </div>
         </dl>
       </Card>
+    </div>
+  );
+}
+
+/** Share of total supply, computed in basis points with bigint math. */
+function SupplyShare({ balance, supply }: { balance: bigint; supply: bigint }) {
+  if (supply === 0n) return null;
+  const bps = (balance * 10_000n) / supply; // 0..10000
+  const pct = `${bps / 100n}.${(bps % 100n).toString().padStart(2, "0")}%`;
+  return (
+    <div className="relative mt-5 max-w-md">
+      <div className="mb-1.5 flex justify-between text-xs text-ink-3">
+        <span>Share of supply</span>
+        <span className="tabular text-ink-2">{pct}</span>
+      </div>
+      <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
+        <div className="h-full rounded-full bg-gradient-to-r from-accent to-[#5d63f0]" style={{ width: `${Number(bps) / 100}%` }} />
+      </div>
     </div>
   );
 }

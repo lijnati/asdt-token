@@ -35,7 +35,9 @@ export function Dashboard() {
         <>
           <div className="grid gap-4 lg:grid-cols-5">
             <Card className="lg:col-span-3">
-              <div className="flex items-center gap-1 border-b border-line px-3 pt-3" role="tablist">
+              <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+                <h2 className="text-sm font-medium">Move tokens</h2>
+                <div className="flex rounded-xl border border-line bg-canvas/70 p-1" role="tablist">
                 {TABS.map((t) => (
                   <button
                     key={t}
@@ -44,13 +46,14 @@ export function Dashboard() {
                     aria-selected={tab === t}
                     onClick={() => setTab(t)}
                     className={cx(
-                      "-mb-px border-b-2 px-3 pb-2.5 text-sm transition-colors",
-                      tab === t ? "border-ink text-ink" : "border-transparent text-ink-3 hover:text-ink-2",
+                      "rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+                      tab === t ? "bg-surface-2 text-ink shadow-sm" : "text-ink-3 hover:text-ink-2",
                     )}
                   >
                     {t}
                   </button>
                 ))}
+                </div>
               </div>
               <div className="p-5">{tab === "Send" ? <SendForm info={info} /> : <ApproveForm info={info} />}</div>
             </Card>

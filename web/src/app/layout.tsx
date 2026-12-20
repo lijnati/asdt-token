@@ -8,7 +8,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "ASDT Dashboard",
+  title: { default: "ASDT — ASTU Students Token", template: "%s" },
   description: "ASTU Students Token (ASDT) — an educational ERC-20 by the CSEC-ASTU Blockchain Team.",
 };
 
