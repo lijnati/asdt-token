@@ -115,6 +115,8 @@ NEXT_PUBLIC_FACTORY_DEPLOY_BLOCK=<deployment block>
 
 ## Build registry (`/build`)
 
+Current Sepolia deployment: `0xA9887033686bff25D8be0F8483Ef206dc52e286C` (block 12378280).
+
 ```bash
 cd contracts
 npm run deploy:registry:sepolia     # writes deployments/registry-11155111.json

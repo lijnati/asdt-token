@@ -1,0 +1,9 @@
+{
+  "contract": "BuildRegistry",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "address": "0xA9887033686bff25D8be0F8483Ef206dc52e286C",
+  "deployer": "0xdB3E14879897939cCFD0B22Da16f178463aE6020",
+  "txHash": "0x6ced761602ae0463fe0a38a21f3c904b0a88f3bf9b968d2aa4bb74756a0921cb",
+  "blockNumber": 12378280
+}
