@@ -8,6 +8,7 @@ import { useTokenContract } from "@/lib/contracts/token-context";
 import { formatTokenAmount } from "@/lib/token/amount";
 import { shortAddress } from "@/lib/token/address";
 
+import { AddToWalletButton } from "./AddToWalletButton";
 import { Card, CopyButton, Dot, ExternalLink, Skeleton } from "./ui/primitives";
 
 export function Overview({ info }: { info: TokenInfo | undefined }) {
@@ -78,6 +79,11 @@ export function Overview({ info }: { info: TokenInfo | undefined }) {
                     <span>{shortAddress(token.address, 6)}</span>
                   )}
                   <CopyButton value={token.address} label="Copy contract address" />
+                  {info && (
+                    <span className="ml-auto font-sans">
+                      <AddToWalletButton address={token.address} symbol={info.symbol} decimals={info.decimals} />
+                    </span>
+                  )}
                 </>
               ) : (
                 "Not configured"

@@ -28,6 +28,7 @@
         case "wallet_revokePermissions": connected = false; return null;
         case "wallet_switchEthereumChain": chainId = parseInt(params[0].chainId, 16); emit("chainChanged", params[0].chainId); return null;
         case "wallet_addEthereumChain": return null;
+        case "wallet_watchAsset": window.__watched = params; return true;
         case "eth_sendTransaction":
           if (window.__rejectNext) { window.__rejectNext = false; const e = new Error("User rejected the request."); e.code = 4001; throw e; }
           return rpc(method, params);
