@@ -9,6 +9,7 @@ const targets = [
   ["ASTUStudentsToken", "asdt-abi.ts", "asdtAbi"],
   ["ASDTTokenFactory", "factory-abi.ts", "factoryAbi"],
   ["CommunityToken", "community-token-abi.ts", "communityTokenAbi"],
+  ["BuildRegistry", "build-registry-abi.ts", "buildRegistryAbi"],
 ];
 for (const [name, file, exportName] of targets) {
   const artifact = JSON.parse(await readFile(path.join(root, `artifacts/contracts/${name}.sol/${name}.json`), "utf8"));

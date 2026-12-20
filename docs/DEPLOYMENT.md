@@ -112,3 +112,20 @@ Then set these two values in `web/.env.production` and in the Vercel project (Pr
 NEXT_PUBLIC_FACTORY_ADDRESS=<factory address>
 NEXT_PUBLIC_FACTORY_DEPLOY_BLOCK=<deployment block>
 ```
+
+## Build registry (`/build`)
+
+```bash
+cd contracts
+npm run deploy:registry:sepolia     # writes deployments/registry-11155111.json
+npm run verify:registry:sepolia
+```
+
+Then set these in `web/.env.production` and in Vercel:
+
+```
+NEXT_PUBLIC_BUILD_REGISTRY_ADDRESS=<registry address>
+NEXT_PUBLIC_BUILD_REGISTRY_DEPLOY_BLOCK=<deployment block>
+```
+
+Etherscan check: add **`ETHERSCAN_API_KEY`** in Vercel (Production and Preview) as a **Sensitive** variable. Don't prefix it with `NEXT_PUBLIC_`: it's read only by the `/api/verification` server route. Without it, the "verified" check shows a warning and doesn't block submissions.
