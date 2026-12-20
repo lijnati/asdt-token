@@ -81,3 +81,9 @@ These values are public. Don't use an RPC URL that embeds a key unless the key i
 1. Import the repository in Vercel and set **Root Directory = `web`** (the framework is detected as Next.js).
 2. Add the variables from step 6.
 3. Deploy. Any change to a `NEXT_PUBLIC_*` value needs a rebuild, because the values are inlined at build time.
+
+## Vercel (configured)
+
+- Project `asdt-token-web`, live at https://asdt-token-web.vercel.app
+- Root Directory `web`, framework Next.js, Node 22.x
+- Production and Preview environment variables match `web/.env.production`: `NEXT_PUBLIC_CHAIN`, `NEXT_PUBLIC_SEPOLIA_RPC_URL`, `NEXT_PUBLIC_ASDT_ADDRESS`, `NEXT_PUBLIC_ASDT_DEPLOY_BLOCK`, `NEXT_PUBLIC_LOG_BLOCK_RANGE`. All are public, and no secrets are stored in Vercel.

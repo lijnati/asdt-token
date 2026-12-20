@@ -15,6 +15,7 @@ An educational ERC-20 token and Web3 dashboard built by the **CSEC-ASTU Blockcha
 
 | | |
 | --- | --- |
+| Live dashboard | https://asdt-token-web.vercel.app |
 | Network | Sepolia (chain ID 11155111) |
 | Contract | [`0x150c7192f18C7c2F806593dd8Dc88bCcD6AF36a9`](https://sepolia.etherscan.io/address/0x150c7192f18C7c2F806593dd8Dc88bCcD6AF36a9) |
 | Deploy tx | [`0xd2d5820b…c8dfdc`](https://sepolia.etherscan.io/tx/0xd2d5820b3c4e70abaa04ba72104b9f3bea4f19d9fa6a8992111069d49ac8dfdc) (block 12377744) |
