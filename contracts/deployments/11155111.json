@@ -1,9 +1,0 @@
-{
-  "contract": "ASTUStudentsToken",
-  "network": "sepolia",
-  "chainId": 11155111,
-  "address": "0x150c7192f18C7c2F806593dd8Dc88bCcD6AF36a9",
-  "deployer": "0xdb3e14879897939ccfd0b22da16f178463ae6020",
-  "txHash": "0xd2d5820b3c4e70abaa04ba72104b9f3bea4f19d9fa6a8992111069d49ac8dfdc",
-  "blockNumber": 12377744
-}
