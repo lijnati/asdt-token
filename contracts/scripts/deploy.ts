@@ -8,7 +8,7 @@
  * ../web/.env.local so the dashboard picks up the new address automatically.
  * Only public data (address, block, tx hash) is written — never keys.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,6 +24,19 @@ const [deployer] = await viem.getWalletClients();
 const chainId = await publicClient.getChainId();
 
 console.log(`Network:  ${networkName} (chainId ${chainId})`);
+
+// Guard against accidental redeploys on public networks: an existing record
+// means ASDT is already live there. Set FORCE_REDEPLOY=1 to override.
+const recordPath = path.join(root, "deployments", `${chainId}.json`);
+if (chainId !== 31337 && process.env.FORCE_REDEPLOY !== "1") {
+  const exists = await access(recordPath).then(() => true, () => false);
+  if (exists) {
+    const prev = JSON.parse(await readFile(recordPath, "utf8")) as { address: string };
+    console.error(`ASDT is already deployed on chain ${chainId} at ${prev.address}.`);
+    console.error("Refusing to redeploy. Set FORCE_REDEPLOY=1 to deploy a new instance.");
+    process.exit(1);
+  }
+}
 console.log(`Deployer: ${deployer.account.address}`);
 
 const { contract: token, deploymentTransaction } = await viem.sendDeploymentTransaction(
@@ -42,6 +55,19 @@ const [name, symbol, decimals, supply] = await Promise.all([
   token.read.totalSupply(),
 ]);
 
+// Post-deployment assertions — fail loudly if anything is off.
+const deployerBalance = await token.read.balanceOf([deployer.account.address]);
+const expectedSupply = 100_000n * 10n ** 18n;
+const checks: [string, boolean][] = [
+  ["name", name === "ASTU Students Token"],
+  ["symbol", symbol === "ASDT"],
+  ["decimals", decimals === 18],
+  ["totalSupply", supply === expectedSupply],
+  ["deployer balance", deployerBalance === expectedSupply],
+];
+for (const [label, ok] of checks) console.log(`${ok ? "✔" : "✘"} ${label}`);
+if (checks.some(([, ok]) => !ok)) throw new Error("Post-deployment checks failed");
+
 const record = {
   contract: "ASTUStudentsToken",
   network: networkName,
@@ -55,7 +81,7 @@ const record = {
 
 await mkdir(path.join(root, "deployments"), { recursive: true });
 await writeFile(
-  path.join(root, "deployments", `${chainId}.json`),
+  recordPath,
   JSON.stringify(record, null, 2) + "\n",
 );
 
@@ -71,7 +97,11 @@ if (chainId === 31337) {
   });
   console.log("Updated web/.env.local — restart `npm run dev` in web/ to pick it up.");
 } else {
-  console.log("\nSet these in web/.env.local:");
+  console.log(`\nTx:       ${receipt.transactionHash}`);
+  console.log(`Explorer: https://sepolia.etherscan.io/address/${token.address}`);
+  console.log("\nNext: npm run verify:sepolia");
+  console.log("Then set these in web/.env.local (and in Vercel):");
+  console.log("  NEXT_PUBLIC_CHAIN=sepolia");
   console.log(`  NEXT_PUBLIC_ASDT_ADDRESS=${token.address}`);
   console.log(`  NEXT_PUBLIC_ASDT_DEPLOY_BLOCK=${record.blockNumber}`);
 }

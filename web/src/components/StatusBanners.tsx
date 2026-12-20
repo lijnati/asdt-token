@@ -53,15 +53,24 @@ export function ConfigBanner({ notDeployed }: { notDeployed: boolean }) {
   if (!env.tokenAddress) {
     return (
       <Banner tone="info" title="Contract not configured">
-        Deploy ASDT (<code className="font-mono">npm run deploy:local</code> in <code className="font-mono">contracts/</code>) — it writes{" "}
-        <code className="font-mono">NEXT_PUBLIC_ASDT_ADDRESS</code> to <code className="font-mono">web/.env.local</code>. Then restart the dev server.
+        {env.chain === "localhost" ? (
+          <>
+            Deploy ASDT (<code className="font-mono">npm run deploy:local</code> in <code className="font-mono">contracts/</code>) — it writes{" "}
+            <code className="font-mono">NEXT_PUBLIC_ASDT_ADDRESS</code> to <code className="font-mono">web/.env.local</code>. Then restart the dev server.
+          </>
+        ) : (
+          <>
+            Set <code className="font-mono">NEXT_PUBLIC_ASDT_ADDRESS</code> and <code className="font-mono">NEXT_PUBLIC_ASDT_DEPLOY_BLOCK</code> for {targetChain.name}, then rebuild.
+          </>
+        )}
       </Banner>
     );
   }
   if (notDeployed) {
     return (
       <Banner tone="bad" title="No contract at the configured address">
-        Nothing is deployed at {env.tokenAddress} on {targetChain.name}. If you restarted the local node, redeploy and restart the dev server.
+        Nothing is deployed at {env.tokenAddress} on {targetChain.name}.
+        {env.chain === "localhost" ? " If you restarted the local node, redeploy and restart the dev server." : " Check NEXT_PUBLIC_ASDT_ADDRESS and NEXT_PUBLIC_CHAIN."}
       </Banner>
     );
   }

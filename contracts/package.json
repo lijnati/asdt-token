@@ -10,7 +10,9 @@
     "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
     "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
     "seed:local": "hardhat run scripts/seed-local.ts --network localhost",
-    "export-abi": "node scripts/export-abi.mjs"
+    "export-abi": "node scripts/export-abi.mjs",
+    "verify:sepolia": "node scripts/verify-sepolia.mjs",
+    "check:sepolia": "node scripts/check-deployment.mjs 11155111"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ignition": "^3.1.11",

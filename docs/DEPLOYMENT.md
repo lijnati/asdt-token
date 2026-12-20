@@ -1,0 +1,74 @@
+# Sepolia deployment guide
+
+ASDT deploys **once** to Sepolia (chain ID 11155111). The deploy script refuses to redeploy if `contracts/deployments/11155111.json` already exists. Set `FORCE_REDEPLOY=1` to deploy a new instance anyway.
+
+## 1. Prerequisites
+
+- A **dedicated test-only deployer wallet**. Never use a wallet that holds real funds.
+- About 0.02 Sepolia ETH in that wallet (deployment costs roughly 0.002–0.01 ETH depending on gas). You can get some from a Sepolia faucet.
+- A Sepolia RPC URL (for example from Infura, Alchemy, or `https://ethereum-sepolia-rpc.publicnode.com`).
+- An Etherscan API key (free account at etherscan.io; the V2 key works for Sepolia).
+
+## 2. Store secrets in the encrypted Hardhat keystore
+
+Run this on your own machine, from `contracts/`. Each value is typed at a hidden prompt and never written to disk in plaintext:
+
+```bash
+npx hardhat keystore set SEPOLIA_RPC_URL
+```
+
+```bash
+npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+```
+
+```bash
+npx hardhat keystore set ETHERSCAN_API_KEY
+```
+
+(You can export them as environment variables for one shell session instead. Never put them in a committed file.)
+
+## 3. Deploy
+
+```bash
+cd contracts && npm ci && npm test && npm run deploy:sepolia
+```
+
+The script:
+1. Deploys `ASTUStudentsToken` (it has no constructor arguments).
+2. Waits for 2 confirmations.
+3. Checks that name, symbol, decimals, total supply and the deployer's balance are as expected, and fails if any check fails.
+4. Writes `contracts/deployments/11155111.json` with the address, deployer, tx hash and block. This file contains only public data, so commit it.
+
+## 4. Verify on Etherscan
+
+```bash
+cd contracts && npm run verify:sepolia
+```
+
+Compiler settings: solc 0.8.28, optimizer **disabled**, EVM target cancun (Hardhat's `default` build profile). `hardhat verify` reads the exact settings from the build info, so they match the deployed bytecode.
+
+## 5. Independent read-only check (no private key needed)
+
+```bash
+cd contracts && SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com npm run check:sepolia
+```
+
+## 6. Configure the frontend
+
+Put these in `web/.env.local` for local runs, and in the Vercel project's Environment Variables (Production) for the live site:
+
+```
+NEXT_PUBLIC_CHAIN=sepolia
+NEXT_PUBLIC_SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
+NEXT_PUBLIC_ASDT_ADDRESS=<address from deployments/11155111.json>
+NEXT_PUBLIC_ASDT_DEPLOY_BLOCK=<blockNumber from deployments/11155111.json>
+NEXT_PUBLIC_LOG_BLOCK_RANGE=5000
+```
+
+These values are public. Don't use an RPC URL that embeds a key unless the key is domain-restricted.
+
+## 7. Deploy the frontend to Vercel
+
+1. Import the repository in Vercel and set **Root Directory = `web`** (the framework is detected as Next.js).
+2. Add the variables from step 6.
+3. Deploy. Any change to a `NEXT_PUBLIC_*` value needs a rebuild, because the values are inlined at build time.
