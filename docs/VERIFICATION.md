@@ -29,3 +29,24 @@ Checks covered: disconnected state; connect; address and status display; balance
 ## Environment note
 
 During this run the sandbox network blocked `binaries.soliditylang.org`. The compiler was pre-seeded into Hardhat's cache from the official GitHub release (`solc-static-linux` v0.8.28) and the `solc` npm package (wasm build), (the cache list file was written locally, so these binaries were not checked against the official solc build list hashes). On a normal network Hardhat downloads the compiler automatically.
+
+# Phase 2 — Sepolia
+
+| Check | Result |
+| --- | --- |
+| Pre-deploy audit: compile, 25 tests, ABI in sync, only standard ERC-20 functions change state, no committed secrets, `npm audit` (production dependencies) = 0 | ✅ |
+| Deploy (run by the maintainer on their machine using the encrypted keystore) | ✅ `0x150c7192f18C7c2F806593dd8Dc88bCcD6AF36a9`, tx `0xd2d5820b…c8dfdc`, block 12377744 |
+| Independent on-chain check (`npm run check:sepolia`, from the sandbox): chain ID, tx success, contract address from the receipt, tx sender = deployer, block, name, symbol, decimals, supply 100,000, deployer balance 100,000 | ✅ all pass |
+| Runtime bytecode vs. local build | ✅ identical except the trailing CBOR metadata hash (CRLF vs LF source), see DEPLOYMENT.md |
+| Etherscan source verification | ⏳ pending: run `npm run verify:sepolia` on the deploying machine |
+| Read-side browser E2E on Sepolia (`node web/e2e/sepolia-readonly.cjs`), production build: metadata, supply, deployer balance, Sepolia network label, Activity shows the mint with an Etherscan tx link, contract Etherscan link, allowance read, wrong network (wallet on 31337) detected and switch recovers, mobile layout | ✅ 9/9 |
+| Signed Sepolia transfer and approval through MetaMask | ⏳ not run yet: needs the maintainer's wallet (see the checklist below) |
+
+## Manual MetaMask checklist (Sepolia)
+
+1. Connect with the deployer wallet. Expect 100,000 ASDT and the Sepolia label.
+2. Send 10 ASDT to a second test wallet. Watch it go from "Confirm in wallet" to "submitted" to "Sent 10 ASDT", and check the Etherscan link opens the tx.
+3. Switch MetaMask to the second wallet and check its balance shows 10.
+4. From the deployer, approve 25 ASDT for the second wallet. Expect "Approved 25 ASDT", and "Current 25" in both the form hint and the inspector.
+5. Check that both transfers appear in Activity with working links.
+6. Switch MetaMask to another network. Expect the "Wrong network" banner and disabled forms, and that "Switch to Sepolia" restores everything.

@@ -11,6 +11,18 @@ An educational ERC-20 token and Web3 dashboard built by the **CSEC-ASTU Blockcha
 | Decimals | 18 |
 | Supply | 100,000 ASDT, fixed — minted once to the deployer; no mint function, no owner |
 
+## Live deployment (Sepolia)
+
+| | |
+| --- | --- |
+| Network | Sepolia (chain ID 11155111) |
+| Contract | [`0x150c7192f18C7c2F806593dd8Dc88bCcD6AF36a9`](https://sepolia.etherscan.io/address/0x150c7192f18C7c2F806593dd8Dc88bCcD6AF36a9) |
+| Deploy tx | [`0xd2d5820b…c8dfdc`](https://sepolia.etherscan.io/tx/0xd2d5820b3c4e70abaa04ba72104b9f3bea4f19d9fa6a8992111069d49ac8dfdc) (block 12377744) |
+| Deployer | `0xdB3E14879897939cCFD0B22Da16f178463aE6020` |
+| Record | [`contracts/deployments/11155111.json`](contracts/deployments/11155111.json) |
+
+The production frontend config is committed in `web/.env.production` (public values only). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## Repository layout
 
 ```
@@ -93,13 +105,9 @@ Open http://localhost:3000.
 
 Deployment secrets (`SEPOLIA_RPC_URL`, `SEPOLIA_PRIVATE_KEY`, `ETHERSCAN_API_KEY`) are only read by Hardhat, never by the frontend. Store them in Hardhat's encrypted keystore (`npx hardhat keystore set SEPOLIA_PRIVATE_KEY`) or set them as environment variables. Hardhat 3 does not load `.env` files automatically. See `contracts/.env.example`. All `.env*` files except the examples are gitignored.
 
-## Sepolia (Phase 2, not done yet)
+## Running against Sepolia
 
-```bash
-cd contracts && npx hardhat keystore set SEPOLIA_RPC_URL && npx hardhat keystore set SEPOLIA_PRIVATE_KEY && npm run deploy:sepolia
-```
-
-Then set `NEXT_PUBLIC_CHAIN=sepolia` and the printed address and deploy block in `web/.env.local`.
+`npm run build && npm start` in `web/` uses `web/.env.production`, which targets the live Sepolia contract. For `npm run dev` against Sepolia, copy those values into `web/.env.local`. To deploy or verify, follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Troubleshooting
 
