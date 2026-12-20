@@ -90,6 +90,8 @@ These values are public. Don't use an RPC URL that embeds a key unless the key i
 
 ## Token factory
 
+Current Sepolia deployment: `0xCFb6951B536769d140A94000F384e515CFe81D78` (block 12378056, tx `0xad3ac3b4ad1d6c47b1ffa2b8bdc7d03ab40adf9233e220e716d2472ffc51de09`).
+
 Deploy and verify from the same machine you used for ASDT, with the same keystore:
 
 ```bash
