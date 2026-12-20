@@ -15,7 +15,10 @@
     "check:sepolia": "node scripts/check-deployment.mjs 11155111",
     "deploy:factory:local": "hardhat run scripts/deploy-factory.ts --network localhost",
     "deploy:factory:sepolia": "hardhat run scripts/deploy-factory.ts --network sepolia",
-    "verify:factory:sepolia": "node scripts/verify-factory-sepolia.mjs"
+    "verify:factory:sepolia": "node scripts/verify-factory-sepolia.mjs",
+    "deploy:registry:local": "hardhat run scripts/deploy-registry.ts --network localhost",
+    "deploy:registry:sepolia": "hardhat run scripts/deploy-registry.ts --network sepolia",
+    "verify:registry:sepolia": "node scripts/verify-registry-sepolia.mjs"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ignition": "^3.1.11",

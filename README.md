@@ -37,6 +37,33 @@ Team members can create their own fixed-supply ERC-20 from the web app. No ASDT 
 - **Sepolia:** see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#token-factory). Until `NEXT_PUBLIC_FACTORY_ADDRESS` is set, `/create` shows "factory not configured".
 - **E2E:** `node web/e2e/create.cjs http://localhost:3000`
 
+## Build with AI (`/build`)
+
+Team members write their own ERC-20 with an AI coding agent (Claude Code, Cursor, Antigravity or OpenCode), and the platform guides and checks the work.
+
+1. **`/build`: design the token.**
+   - Choose name, symbol, decimals and supply.
+   - Pick features from a safe set: burnable, permit, capped minting, pausable, votes.
+   - Choose a mode: "teach me" or "just build".
+   - Download a **starter kit** (a zip generated in the browser). It contains:
+     - a Hardhat 3 + OpenZeppelin 5 project
+     - `SPEC.md` and `asdt-build.json`
+     - native instructions for the chosen agent: `CLAUDE.md`, `AGENTS.md` or `.cursor/rules/*.mdc`
+     - a generated **acceptance test** the agent must pass
+     - milestone prompts, a security checklist, and keystore-based deploy and verify scripts
+2. **Build it locally with the agent**, deploy to Sepolia, then verify.
+3. **`/build/submit`: get a live report card.** The checks are:
+   - the ERC-20 interface works
+   - it isn't a proxy
+   - it has no fee, blacklist or transfer-limit functions (checked by scanning the bytecode)
+   - minting is capped
+   - owner powers are listed
+   - the source is verified on Etherscan, through `/api/verification`, which keeps the key on the server
+   - it optionally matches the uploaded `asdt-build.json`
+4. Tokens that pass and are submitted by a holder are written to **`BuildRegistry`** on-chain. They appear in `/tokens` under "Built with AI", and their token page shows the badge and report card.
+
+E2E: `node web/e2e/build.cjs http://localhost:3000`. It needs `npm run deploy:registry:local` first.
+
 ## Repository layout
 
 ```

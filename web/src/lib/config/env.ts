@@ -43,6 +43,8 @@ export const env = {
   deployBlock: parseBlock(process.env.NEXT_PUBLIC_ASDT_DEPLOY_BLOCK),
   factoryAddress: parseAddress(process.env.NEXT_PUBLIC_FACTORY_ADDRESS),
   factoryDeployBlock: parseBlock(process.env.NEXT_PUBLIC_FACTORY_DEPLOY_BLOCK),
+  buildRegistryAddress: parseAddress(process.env.NEXT_PUBLIC_BUILD_REGISTRY_ADDRESS),
+  buildRegistryDeployBlock: parseBlock(process.env.NEXT_PUBLIC_BUILD_REGISTRY_DEPLOY_BLOCK),
   /** Max block span per eth_getLogs request (public RPCs often cap this). */
   logBlockRange: parsePositiveInt(process.env.NEXT_PUBLIC_LOG_BLOCK_RANGE, 2_000n),
 } as const;

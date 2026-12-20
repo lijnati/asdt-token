@@ -9,7 +9,7 @@ import { LogoMark, Wordmark } from "./Logo";
 import { WalletButton } from "./WalletButton";
 import { Dot } from "./ui/primitives";
 
-export function Header({ active }: { active?: "/dashboard" | "/create" | "/tokens" }) {
+export function Header({ active }: { active?: "/dashboard" | "/create" | "/build" | "/tokens" }) {
   const pathname = active;
   const { connected, wrongNetwork, status } = useWalletState();
   const label = !connected
@@ -28,7 +28,7 @@ export function Header({ active }: { active?: "/dashboard" | "/create" | "/token
           <span className="hidden sm:inline"><Wordmark /></span>
         </Link>
         <nav className="mr-auto flex min-w-0 items-center gap-0.5 text-[13px] sm:gap-1 sm:text-sm">
-          {[["/dashboard", "Dashboard"], ["/create", "Create"], ["/tokens", "Tokens"]].map(([href, label]) => (
+          {[["/dashboard", "Dashboard"], ["/create", "Create"], ["/build", "Build"], ["/tokens", "Tokens"]].map(([href, label]) => (
             <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
               className={pathname === href ? "rounded-lg bg-surface-2 px-2 py-1.5 text-ink sm:px-2.5" : "rounded-lg px-2 py-1.5 text-ink-3 sm:px-2.5 hover:text-ink"}>
               {label}

@@ -1,0 +1,10 @@
+{
+  "contract": "BuildRegistry",
+  "network": "localhost",
+  "chainId": 31337,
+  "address": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+  "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "txHash": "0x3e828ffec885a50ddc20ff2fb1e0e72841bdc2aec93decdb6d32433ee9e89c05",
+  "blockNumber": 6,
+  "deployedAt": "2026-12-20T19:40:20.177Z"
+}

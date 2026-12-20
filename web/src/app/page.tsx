@@ -120,11 +120,12 @@ export default function Landing() {
               <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent">Token studio</p>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Create your own token</h2>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-3">
-                Team members can launch a fixed-supply ERC-20 in one transaction — no code, no fee beyond gas. Every token is built from the same audited OpenZeppelin template.
+                Launch a fixed-supply ERC-20 in one transaction — no code, no fee beyond gas. Or go further: design a token, get a starter kit for Claude Code, Cursor, Antigravity or OpenCode, and build it yourself with an AI agent.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/create" className="inline-flex h-11 items-center rounded-xl bg-ink px-5 text-sm font-medium text-canvas hover:bg-white">Create a token</Link>
-                <Link href="/tokens" className="inline-flex h-11 items-center rounded-xl border border-line-strong px-5 text-sm font-medium hover:border-ink-3">Browse tokens</Link>
+                <Link href="/build" className="inline-flex h-11 items-center rounded-xl border border-line-strong px-5 text-sm font-medium hover:border-ink-3">Build with AI</Link>
+                <Link href="/tokens" className="inline-flex h-11 items-center rounded-xl px-3 text-sm font-medium text-ink-3 hover:text-ink">Browse tokens →</Link>
               </div>
             </div>
             <ul className="grid gap-3 text-sm text-ink-2">

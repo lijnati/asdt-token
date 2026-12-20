@@ -90,6 +90,8 @@ These values are public. Don't use an RPC URL that embeds a key unless the key i
 
 ## Token factory
 
+Current Sepolia deployment: `0xCFb6951B536769d140A94000F384e515CFe81D78` (block 12378056, tx `0xad3ac3b4ad1d6c47b1ffa2b8bdc7d03ab40adf9233e220e716d2472ffc51de09`).
+
 Deploy and verify from the same machine you used for ASDT, with the same keystore:
 
 ```bash
@@ -110,3 +112,20 @@ Then set these two values in `web/.env.production` and in the Vercel project (Pr
 NEXT_PUBLIC_FACTORY_ADDRESS=<factory address>
 NEXT_PUBLIC_FACTORY_DEPLOY_BLOCK=<deployment block>
 ```
+
+## Build registry (`/build`)
+
+```bash
+cd contracts
+npm run deploy:registry:sepolia     # writes deployments/registry-11155111.json
+npm run verify:registry:sepolia
+```
+
+Then set these in `web/.env.production` and in Vercel:
+
+```
+NEXT_PUBLIC_BUILD_REGISTRY_ADDRESS=<registry address>
+NEXT_PUBLIC_BUILD_REGISTRY_DEPLOY_BLOCK=<deployment block>
+```
+
+Etherscan check: add **`ETHERSCAN_API_KEY`** in Vercel (Production and Preview) as a **Sensitive** variable. Don't prefix it with `NEXT_PUBLIC_`: it's read only by the `/api/verification` server route. Without it, the "verified" check shows a warning and doesn't block submissions.

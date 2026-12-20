@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "contract": "ASDTTokenFactory",
   "network": "sepolia",
   "chainId": 11155111,
@@ -7,4 +8,13 @@
   "txHash": "0xad3ac3b4ad1d6c47b1ffa2b8bdc7d03ab40adf9233e220e716d2472ffc51de09",
   "blockNumber": 12378056,
   "deployedAt": "2026-12-20T19:01:40.338Z"
+=======
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contract": "ASDTTokenFactory",
+  "address": "0xCFb6951B536769d140A94000F384e515CFe81D78",
+  "deployer": "0xdB3E14879897939cCFD0B22Da16f178463aE6020",
+  "transactionHash": "0xad3ac3b4ad1d6c47b1ffa2b8bdc7d03ab40adf9233e220e716d2472ffc51de09",
+  "blockNumber": 12378056
+>>>>>>> bcd5c0511e1ecb606d63946180afa092bcb19086
 }
