@@ -101,7 +101,7 @@ function SupplyShare({ balance, supply }: { balance: bigint; supply: bigint }) {
         <span className="tabular text-ink-2">{pct}</span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
-        <div className="h-full rounded-full bg-gradient-to-r from-accent to-[#5d63f0]" style={{ width: `${Number(bps) / 100}%` }} />
+        <div className="h-full rounded-full bg-gradient-to-r from-accent to-[#0f9f68]" style={{ width: `${Number(bps) / 100}%` }} />
       </div>
     </div>
   );

@@ -59,7 +59,7 @@ export default function Landing() {
               <h1 className="mt-6 text-[40px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl">
                 The student token
                 <br />
-                <span className="bg-gradient-to-r from-white via-[#c9ccff] to-accent bg-clip-text text-transparent">for ASTU builders.</span>
+                <span className="bg-gradient-to-r from-white via-[#b8f5d8] to-accent bg-clip-text text-transparent">for ASTU builders.</span>
               </h1>
               <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-ink-2 sm:text-base">
                 ASDT is an educational ERC-20 by the CSEC-ASTU Blockchain Team. It&apos;s a hands-on way to learn how wallets, transfers, approvals and on-chain events actually work.
@@ -129,9 +129,9 @@ export default function Landing() {
           <div className="relative mt-4 overflow-hidden rounded-2xl border border-line bg-surface p-8 sm:p-10">
             <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-20 size-80 rounded-full bg-accent/15 blur-3xl" />
             <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-              <div className="flex items-start gap-4">
+              <div className="flex min-w-0 items-start gap-4">
                 <LogoMark className="size-12 shrink-0" />
-                <div>
+                <div className="min-w-0">
                   <h2 className="text-xl font-semibold tracking-tight">ASTU Students Token</h2>
                   {env.tokenAddress && (
                     <p className="mt-1.5 flex items-center gap-1 font-mono text-[13px] text-ink-3">
@@ -174,7 +174,7 @@ function HeroPreview() {
             2,481.75 <span className="text-lg font-medium text-ink-3">ASDT</span>
           </p>
           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-surface-2">
-            <div className="h-full w-[24%] rounded-full bg-gradient-to-r from-accent to-[#5d63f0]" />
+            <div className="h-full w-[24%] rounded-full bg-gradient-to-r from-accent to-[#0f9f68]" />
           </div>
           <div className="mt-6 grid grid-cols-2 gap-2">
             <div className="rounded-xl bg-ink py-2.5 text-center text-xs font-medium text-canvas">Send</div>

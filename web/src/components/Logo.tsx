@@ -7,14 +7,14 @@ export function LogoMark({ className = "size-7" }: { className?: string }) {
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#a5abff" />
-          <stop offset="1" stopColor="#5d63f0" />
+          <stop offset="0" stopColor="#86efc0" />
+          <stop offset="1" stopColor="#0f9f68" />
         </linearGradient>
       </defs>
       <rect width="32" height="32" rx="9" fill={`url(#${id})`} />
-      <path d="M8.5 23.5 16 8.5l7.5 15" fill="none" stroke="#0b0b1a" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M12.2 18.2h11.3" stroke="#0b0b1a" strokeWidth="2.8" strokeLinecap="round" />
-      <circle cx="25.2" cy="8.8" r="2.1" fill="#0b0b1a" />
+      <path d="M8.5 23.5 16 8.5l7.5 15" fill="none" stroke="#03140c" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12.2 18.2h11.3" stroke="#03140c" strokeWidth="2.8" strokeLinecap="round" />
+      <circle cx="25.2" cy="8.8" r="2.1" fill="#03140c" />
     </svg>
   );
 }

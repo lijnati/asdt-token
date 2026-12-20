@@ -4,17 +4,17 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-canvas: #09090b;
-  --color-surface: #101012;
-  --color-surface-2: #17171a;
-  --color-line: #232327;
-  --color-line-strong: #2e2e33;
-  --color-ink: #ededef;
-  --color-ink-2: #a1a1aa;
-  --color-ink-3: #6b6b74;
-  --color-accent: #8b93ff;
-  --color-accent-ink: #0b0b1a;
-  --color-ok: #4ade80;
+  --color-canvas: #060908;
+  --color-surface: #0b100e;
+  --color-surface-2: #121916;
+  --color-line: #1b2420;
+  --color-line-strong: #27332d;
+  --color-ink: #ecf2ee;
+  --color-ink-2: #a3ada7;
+  --color-ink-3: #66726b;
+  --color-accent: #3ddc97;
+  --color-accent-ink: #03140c;
+  --color-ok: #5eead4;
   --color-warn: #fbbf24;
   --color-bad: #f87171;
 }
@@ -29,14 +29,14 @@ html {
 
 body {
   background:
-    radial-gradient(1200px 500px at 50% -200px, rgb(139 147 255 / 0.07), transparent 70%),
+    radial-gradient(1200px 500px at 50% -200px, rgb(61 220 151 / 0.07), transparent 70%),
     var(--color-canvas);
   color: var(--color-ink);
   font-feature-settings: "ss01", "cv11";
 }
 
 ::selection {
-  background: rgb(139 147 255 / 0.35);
+  background: rgb(61 220 151 / 0.3);
 }
 
 .tabular {
