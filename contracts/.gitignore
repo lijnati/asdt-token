@@ -1,0 +1,10 @@
+node_modules
+artifacts
+cache
+types
+coverage
+.env
+.env.*
+!.env.example
+# Local chain deployments are ephemeral
+deployments/31337.json
