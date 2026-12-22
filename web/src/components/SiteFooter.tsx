@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-start md:justify-between">
         <div className="flex max-w-[34em] items-start gap-3">
           <LogoMark className="size-6 shrink-0" />
-          <p>CSEC-ASTU Blockchain Team · Educational demonstration. Testnet token — not an official university currency.</p>
+          <p>Educational demonstration. Testnet token — not an official university currency.</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
           {[["/", "Home"], ["/dashboard", "Dashboard"], ["/tokens", "Tokens"], ["/build/submit", "Check a token"]].map(([href, name]) => (
