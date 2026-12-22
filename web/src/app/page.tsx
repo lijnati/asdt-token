@@ -23,17 +23,8 @@ import { RULES } from "@/lib/token/create-rules";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://asdt-token-web.vercel.app"),
   title: "ASDT: make a token of your own",
   description: "Make a real ERC-20 token on a test network in one transaction. A learning project by the CSEC-ASTU Blockchain Team.",
-  openGraph: {
-    title: "Stop reading about tokens. Make one.",
-    description: "A real ERC-20 on a test network, in one transaction. By the CSEC-ASTU Blockchain Team.",
-    url: "/",
-    type: "website",
-    images: [{ url: "/landing/og.jpg", width: 1200, height: 630 }],
-  },
-  twitter: { card: "summary_large_image" },
 };
 
 const FACTS = ["ERC-20 standard", "Sepolia test network", "OpenZeppelin 5", "No platform fee", "No owner", "No mint button", "Works with MetaMask", "Open to anyone"];
