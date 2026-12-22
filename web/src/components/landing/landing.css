@@ -1,5 +1,5 @@
 /* Landing page only. Everything is nested under .landing: Next.js keeps visited pages in the DOM and their CSS
-   loaded, so nothing here may reach the dark app pages. Unlayered on purpose, so it wins over Tailwind's base. */
+   loaded, so nothing here may reach the app pages. Unlayered on purpose, so it wins over Tailwind's base. */
 .landing {
   --accent: #3ddc97;
   --on-accent: #03140c; /* the one loud color, and text on it */

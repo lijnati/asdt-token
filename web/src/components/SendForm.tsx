@@ -40,7 +40,7 @@ export function SendForm({ info }: { info: TokenInfo }) {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4" data-testid="send-form">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-5" data-testid="send-form">
       <Field
         label="Recipient"
         name="recipient"
@@ -70,7 +70,7 @@ export function SendForm({ info }: { info: TokenInfo }) {
             type="button"
             variant="ghost"
             size="sm"
-            className="h-7 px-2 text-xs"
+            className="min-h-10"
             disabled={!ready || balance.data === undefined || tx.busy}
             onClick={() => balance.data !== undefined && setAmount(toDecimalString(balance.data, info.decimals))}
           >
@@ -78,7 +78,7 @@ export function SendForm({ info }: { info: TokenInfo }) {
           </Button>
         }
       />
-      <Button type="submit" className="w-full" disabled={!ready || tx.busy}>
+      <Button type="submit" arrow className="w-full" disabled={!ready || tx.busy}>
         {!ready ? "Connect wallet to send" : tx.status.kind === "signing" ? "Confirm in wallet…" : tx.status.kind === "pending" ? "Sending…" : `Send ${info.symbol}`}
       </Button>
       <TxStatusView status={tx.status} successText={`Sent ${lastSent}`} onDismiss={tx.reset} />

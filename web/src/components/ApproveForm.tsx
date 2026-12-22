@@ -40,7 +40,7 @@ export function ApproveForm({ info }: { info: TokenInfo }) {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4" data-testid="approve-form">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-5" data-testid="approve-form">
       <Field
         label="Spender"
         name="spender"
@@ -70,7 +70,7 @@ export function ApproveForm({ info }: { info: TokenInfo }) {
         disabled={tx.busy}
         hint="Replaces the current allowance · 0 revokes"
       />
-      <Button type="submit" className="w-full" disabled={!ready || tx.busy}>
+      <Button type="submit" arrow className="w-full" disabled={!ready || tx.busy}>
         {!ready ? "Connect wallet to approve" : tx.status.kind === "signing" ? "Confirm in wallet…" : tx.status.kind === "pending" ? "Approving…" : "Approve"}
       </Button>
       <TxStatusView status={tx.status} successText={lastApproved} onDismiss={tx.reset} />
@@ -90,7 +90,7 @@ export function AllowanceInspector({ info }: { info: TokenInfo }) {
   const allowance = useAllowance(o.ok ? o.value : undefined, s.ok ? s.value : undefined);
 
   return (
-    <div className="space-y-4" data-testid="allowance-inspector">
+    <div className="flex flex-1 flex-col gap-5 p-5 sm:p-6" data-testid="allowance-inspector">
       <Field
         label="Owner"
         name="inspect-owner"
@@ -108,15 +108,15 @@ export function AllowanceInspector({ info }: { info: TokenInfo }) {
         onChange={(e) => setSpender(e.target.value)}
         error={spender !== "" && !s.ok ? s.error : undefined}
       />
-      <div className="flex items-center justify-between rounded-lg border border-line bg-canvas px-3.5 py-3">
-        <span className="text-[13px] text-ink-3">Allowance</span>
-        <span className="tabular font-mono text-sm text-ink" data-testid="inspected-allowance">
+      <div className="-mx-2.5 mt-auto -mb-2.5 flex min-h-[116px] flex-col justify-between gap-3 rounded-cell bg-[#06120d] p-4 text-white">
+        <span className="text-[15px]">Allowance</span>
+        <span className="tabular display text-[32px] leading-none break-words" data-testid="inspected-allowance">
           {!o.ok || !s.ok
             ? "—"
             : allowance.isError
               ? "Error"
               : allowance.data === undefined
-                ? <Skeleton className="h-4 w-16" />
+                ? <Skeleton className="h-8 w-24 opacity-30" />
                 : `${formatTokenAmount(allowance.data, info.decimals, 6)} ${info.symbol}`}
         </span>
       </div>

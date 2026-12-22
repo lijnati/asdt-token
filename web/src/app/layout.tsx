@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "ASTU Students Token (ASDT) — an educational ERC-20 by the CSEC-ASTU Blockchain Team.",
 };
 
-export const viewport: Viewport = { themeColor: "#060908", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#1a55c9", colorScheme: "light" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

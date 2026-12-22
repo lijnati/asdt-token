@@ -1,6 +1,6 @@
 /**
  * The first nine tokens created through ASDTTokenFactory, read from its TokenCreated events on Sepolia.
- * A fixed snapshot (it stays true as more are made). Images: public/landing/<symbol>.webp, in TokenAvatar's colors.
+ * A fixed snapshot (it stays true as more are made). Images: public/landing/<symbol>.webp, in the colors strike-token.ts gives their addresses.
  */
 export const FIRST_TOKENS = [
   { symbol: "YNWA", name: "You Never Walk Alone", supply: "1,000,000", made: "20 Dec 2026", address: "0x369819068b9869de6ff63b8f6fd34e60844f99f1" },

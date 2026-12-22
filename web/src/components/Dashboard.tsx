@@ -1,82 +1,91 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { useTokenInfo } from "@/hooks/useTokenInfo";
+import { useTokenContract } from "@/lib/contracts/token-context";
 import { describeError } from "@/lib/errors";
+import { shortAddress } from "@/lib/token/address";
 
 import { Activity } from "./Activity";
 import { AllowanceInspector, ApproveForm } from "./ApproveForm";
-import { Overview } from "./Overview";
+import type { Section } from "./Header";
+import { BalanceHero, TokenFacts } from "./Overview";
 import { SendForm } from "./SendForm";
+import { Page, Stage } from "./Stage";
 import { ConfigBanner, WrongNetworkBanner } from "./StatusBanners";
-import { Card, CardHeader, cx } from "./ui/primitives";
+import { Card, CardHeader, Notice, segment, segments } from "./ui/primitives";
 
 const TABS = ["Send", "Approve"] as const;
 
-/** Works for any ERC-20 provided by <TokenProvider>. `asdt` enables ASDT-specific setup banners. */
-export function Dashboard({ asdt = false }: { asdt?: boolean }) {
+type Props = {
+  /** ASDT itself: its name is known before the chain answers, and setup problems get their own banners. */
+  asdt?: boolean;
+  active?: Section;
+  label: ReactNode;
+  /** Shown first, under the sky. */
+  children?: ReactNode;
+};
+
+/** The whole page for any ERC-20 provided by <TokenProvider>. */
+export function Dashboard({ asdt = false, active, label, children }: Props) {
   const token = useTokenInfo();
+  const contract = useTokenContract();
   const [tab, setTab] = useState<(typeof TABS)[number]>("Send");
   const info = token.info;
+  const title = info?.name ?? (asdt ? "ASTU Students Token" : contract ? `Token ${shortAddress(contract.address)}` : "Token");
 
   return (
-    <div className="space-y-4">
-      <WrongNetworkBanner />
-      {asdt ? (
-        <ConfigBanner notDeployed={token.notDeployed} />
-      ) : (
-        token.notDeployed && (
-          <div role="alert" className="rounded-2xl border border-bad/30 bg-bad/[0.06] px-4 py-3.5 text-[13px] text-ink-2">
-            <p className="font-medium text-ink">No contract at this address</p>
-            Nothing is deployed here on this network. Check the address.
-          </div>
-        )
-      )}
-      {token.error && !token.notDeployed && (
-        <div role="alert" className="rounded-xl border border-bad/30 bg-bad/[0.06] px-4 py-3 text-[13px] text-ink-2">
-          Couldn&apos;t reach the network: {describeError(token.error)}
+    <>
+      <Stage active={active}>
+        <BalanceHero info={info} label={label} title={title} />
+      </Stage>
+      <Page>
+        <div className="flex flex-col gap-3.5">
+          <WrongNetworkBanner />
+          {asdt ? (
+            <ConfigBanner notDeployed={token.notDeployed} />
+          ) : (
+            token.notDeployed && (
+              <Notice tone="bad" role="alert">
+                <p className="text-lg">No contract at this address</p>
+                Nothing is deployed here on this network. Check the address.
+              </Notice>
+            )
+          )}
+          {token.error && !token.notDeployed && (
+            <Notice tone="bad" role="alert">Couldn&apos;t reach the network: {describeError(token.error)}</Notice>
+          )}
+          {children}
+
+          {!token.notDeployed && <TokenFacts info={info} />}
+
+          {info && (
+            <>
+              <div className="grid gap-3.5 lg:grid-cols-[1.4fr_1fr]">
+                <Card>
+                  <CardHeader
+                    title="Move tokens"
+                    right={
+                      <div className={segments} role="tablist" aria-label="Move tokens">
+                        {TABS.map((t) => (
+                          <button key={t} role="tab" type="button" aria-selected={tab === t} onClick={() => setTab(t)} className={segment(tab === t)}>{t}</button>
+                        ))}
+                      </div>
+                    }
+                  />
+                  <div className="p-5 sm:p-6">{tab === "Send" ? <SendForm info={info} /> : <ApproveForm info={info} />}</div>
+                </Card>
+                <Card className="flex flex-col">
+                  <CardHeader title="Inspect allowance" description="How much a spender may move on an owner's behalf" />
+                  <AllowanceInspector info={info} />
+                </Card>
+              </div>
+              <Activity info={info} />
+            </>
+          )}
         </div>
-      )}
-
-      <Overview info={info} />
-
-      {info && (
-        <>
-          <div className="grid gap-4 lg:grid-cols-5">
-            <Card className="lg:col-span-3">
-              <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
-                <h2 className="text-sm font-medium">Move tokens</h2>
-                <div className="flex rounded-xl border border-line bg-canvas/70 p-1" role="tablist">
-                {TABS.map((t) => (
-                  <button
-                    key={t}
-                    role="tab"
-                    type="button"
-                    aria-selected={tab === t}
-                    onClick={() => setTab(t)}
-                    className={cx(
-                      "rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-colors",
-                      tab === t ? "bg-surface-2 text-ink shadow-sm" : "text-ink-3 hover:text-ink-2",
-                    )}
-                  >
-                    {t}
-                  </button>
-                ))}
-                </div>
-              </div>
-              <div className="p-5">{tab === "Send" ? <SendForm info={info} /> : <ApproveForm info={info} />}</div>
-            </Card>
-            <Card className="lg:col-span-2">
-              <CardHeader title="Inspect allowance" description="How much a spender may move on an owner's behalf" />
-              <div className="p-5">
-                <AllowanceInspector info={info} />
-              </div>
-            </Card>
-          </div>
-          <Activity info={info} />
-        </>
-      )}
-    </div>
+      </Page>
+    </>
   );
 }

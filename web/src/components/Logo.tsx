@@ -18,13 +18,3 @@ export function LogoMark({ className = "size-7" }: { className?: string }) {
     </svg>
   );
 }
-
-export function Wordmark({ suffix }: { suffix?: string }) {
-  return (
-    <span className="flex items-center gap-2.5">
-      <LogoMark />
-      <span className="text-[15px] font-semibold tracking-tight">ASDT</span>
-      {suffix && <span className="hidden text-sm text-ink-3 sm:inline">{suffix}</span>}
-    </span>
-  );
-}
