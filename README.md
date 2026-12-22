@@ -4,7 +4,7 @@
 
 **Make a real ERC-20 token, use it, and learn how it works, without spending real money.**
 
-A hands-on token platform on Ethereum's Sepolia test network, built by the CSEC-ASTU Blockchain Team.
+A hands-on token platform on Ethereum's Sepolia test network.
 
 [**Open the app**](https://asdt-token-web.vercel.app) · [Quick start](#quick-start) · [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md)
 
