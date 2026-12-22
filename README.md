@@ -27,6 +27,7 @@ A hands-on token platform on Ethereum's Sepolia test network.
 - [Security](#security)
 - [Contributing](#contributing)
 - [Troubleshooting](#troubleshooting)
+- [License](#license)
 
 ## What you can do
 
@@ -264,6 +265,10 @@ Two things to know:
 | `/create` says the factory isn't configured | Run `npm run deploy:factory:local`, then restart the web app. |
 | MetaMask transactions get stuck after a restart | Clear MetaMask's activity data under **Settings → Advanced**. |
 | Activity doesn't load on a public RPC | Lower `NEXT_PUBLIC_LOG_BLOCK_RANGE`. |
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ---
 
