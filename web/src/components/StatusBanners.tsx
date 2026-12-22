@@ -7,18 +7,17 @@ import { env } from "@/lib/config/env";
 import { describeError } from "@/lib/errors";
 import { useWalletState } from "@/hooks/useWalletState";
 
-import { Button } from "./ui/primitives";
+import { Button, Notice } from "./ui/primitives";
 
 function Banner({ tone, title, children, action }: { tone: "warn" | "bad" | "info"; title: string; children: React.ReactNode; action?: React.ReactNode }) {
-  const color = tone === "warn" ? "border-warn/30 bg-warn/[0.06]" : tone === "bad" ? "border-bad/30 bg-bad/[0.06]" : "border-line bg-surface";
   return (
-    <div role="status" className={`flex flex-col gap-3 rounded-xl border px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between ${color}`}>
+    <Notice tone={tone} role="status" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="text-sm font-medium text-ink">{title}</p>
-        <div className="mt-0.5 text-[13px] text-ink-2">{children}</div>
+        <p className="text-lg text-ink">{title}</p>
+        <div className="mt-0.5 text-ink-2">{children}</div>
       </div>
       {action}
-    </div>
+    </Notice>
   );
 }
 
@@ -31,7 +30,7 @@ export function WrongNetworkBanner() {
       tone="warn"
       title="Wrong network"
       action={
-        <Button size="sm" variant="secondary" disabled={switchChain.isPending} onClick={() => switchChain.mutate({ chainId: targetChain.id })}>
+        <Button size="sm" variant="dark" disabled={switchChain.isPending} onClick={() => switchChain.mutate({ chainId: targetChain.id })}>
           {switchChain.isPending ? "Switching…" : `Switch to ${targetChain.name}`}
         </Button>
       }

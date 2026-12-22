@@ -41,19 +41,18 @@ export function WalletButton() {
           aria-haspopup="menu"
           aria-expanded={open}
           data-testid="wallet-chip"
-          className="flex h-9 items-center gap-2 rounded-lg border border-line-strong bg-surface-2 pl-3 pr-2.5 font-mono text-[13px] text-ink hover:border-ink-3"
+          className="flex min-h-11 items-center gap-2.5 rounded-full bg-surface pr-3.5 pl-4 font-mono text-sm text-ink hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-current"
         >
           <Dot tone={wrongNetwork ? "warn" : "ok"} />
           {shortAddress(address)}
           <svg viewBox="0 0 16 16" className="size-3 text-ink-3" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m4 6 4 4 4-4" /></svg>
         </button>
         {open && (
-          <div role="menu" className="absolute right-0 z-20 mt-2 w-64 rounded-xl border border-line-strong bg-surface-2 p-1.5 shadow-2xl shadow-black/50">
-            <div className="flex items-center justify-between gap-2 px-2.5 py-2">
-              <span className="truncate font-mono text-xs text-ink-2">{address}</span>
+          <div role="menu" className="on-paper absolute right-0 z-20 mt-2 w-72 rounded-[20px] bg-canvas p-2 shadow-[0_18px_48px_-12px_rgb(12_32_104/0.55)]">
+            <div className="flex items-center justify-between gap-2 px-3 py-1.5">
+              <span className="truncate font-mono text-sm text-ink-2">{address}</span>
               <CopyButton value={address} label="Copy address" />
             </div>
-            <div className="my-1 h-px bg-line" />
             <button
               role="menuitem"
               type="button"
@@ -61,7 +60,7 @@ export function WalletButton() {
                 setOpen(false);
                 disconnect.mutate();
               }}
-              className="w-full rounded-lg px-2.5 py-2 text-left text-[13px] text-ink-2 hover:bg-surface hover:text-ink"
+              className="min-h-11 w-full rounded-xl bg-surface px-3 text-left text-[15px] text-ink hover:bg-surface-2"
             >
               Disconnect
             </button>
@@ -77,7 +76,7 @@ export function WalletButton() {
         href="https://metamask.io/download/"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-lg bg-ink px-3.5 text-[13px] font-medium text-canvas hover:bg-white"
+        className="label-mono inline-flex min-h-11 shrink-0 items-center rounded-full bg-accent px-4 whitespace-nowrap text-accent-ink hover:bg-[#5be5ab]"
       >
         <span className="sm:hidden">Install</span><span className="hidden sm:inline">Install MetaMask</span>
       </a>
@@ -91,14 +90,13 @@ export function WalletButton() {
     <div className="relative flex flex-col items-end">
       <Button
         size="sm"
-        className="h-9 px-3.5"
         disabled={busy || !connector}
         onClick={() => connector && connect.mutate({ connector })}
       >
         {busy ? "Connecting…" : "Connect MetaMask"}
       </Button>
       {connect.isError && (
-        <span role="alert" className="absolute top-14 max-w-64 text-right text-xs text-bad">
+        <span role="alert" className="on-paper absolute top-full right-0 z-20 mt-2 w-64 rounded-cell bg-[#fde0dd] px-4 py-3 text-sm">
           {describeError(connect.error)}
         </span>
       )}

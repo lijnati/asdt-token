@@ -9,11 +9,13 @@ import { env } from "@/lib/config/env";
 import { useBuildReport } from "@/hooks/useBuildReport";
 import { buildRegistryContract, factoryContract } from "@/lib/contracts/asdt";
 import { communityTokenAbi } from "@/lib/contracts/community-token-abi";
+import { targetChain } from "@/lib/config/chains";
 import { TokenProvider } from "@/lib/contracts/token-context";
 
 import { Dashboard } from "./Dashboard";
 import { ReportCard } from "./ReportCard";
-import { Card } from "./ui/primitives";
+import { Page, Stage, StageTitle } from "./Stage";
+import { ButtonLink, Notice, Tag } from "./ui/primitives";
 
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
@@ -22,10 +24,13 @@ export function CommunityTokenView() {
   const raw = params.address ?? "";
   if (!isAddress(raw)) {
     return (
-      <Card className="p-6">
-        <p className="font-medium">Invalid token address</p>
-        <Link href="/tokens" className="mt-2 inline-block text-sm text-accent hover:underline">Browse tokens →</Link>
-      </Card>
+      <>
+        <Stage>
+          <StageTitle label="Token" title="Invalid token address">A token address is 0x followed by 40 letters and numbers. Check the link, or find the token in the gallery.</StageTitle>
+          <ButtonLink href="/tokens" className="mt-8">Browse tokens</ButtonLink>
+        </Stage>
+        <Page>{null}</Page>
+      </>
     );
   }
   return <Inner address={getAddress(raw)} />;
@@ -52,42 +57,41 @@ function Inner({ address }: { address: Address }) {
   });
 
   return (
-    <div className="flex flex-col gap-6">
-      {official ? (
-        <div className="rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm">This is the official ASDT token. <Link href="/dashboard" className="text-accent underline">Open the ASDT dashboard</Link></div>
-      ) : isFactory.data === true ? (
-        <div data-testid="community-badge" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-surface px-4 py-3 text-sm">
-          <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent">Community token</span>
-          <span className="text-ink-3">Created through the ASDT factory{creator.data ? <> by <span className="font-mono">{short(creator.data)}</span></> : null}. Test token — no monetary value.</span>
-        </div>
-      ) : isBuilt ? (
-        <BuiltBanner address={address} submitter={built.data!.submitter} />
-      ) : isFactory.data === false && (built.isSuccess || !buildRegistryContract) ? (
-        <div role="alert" data-testid="not-factory-warning" className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
-          This contract was not created by the ASDT token factory. Treat it with caution.
-        </div>
-      ) : null}
-      <TokenProvider address={address} deployBlock={env.factoryDeployBlock}>
-        <Dashboard />
-      </TokenProvider>
-    </div>
+    <TokenProvider address={address} deployBlock={env.factoryDeployBlock}>
+      <Dashboard label={`Live from ${targetChain.name}`}>
+        {official ? (
+          <Notice tone="info">This is the official ASDT token. <Link href="/dashboard" className="underline underline-offset-4">Open the ASDT dashboard</Link></Notice>
+        ) : isFactory.data === true ? (
+          <Notice tone="info" data-testid="community-badge" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Tag>Community token</Tag>
+            <span className="text-ink-2">Created through the ASDT factory{creator.data ? <> by <span className="font-mono text-sm">{short(creator.data)}</span></> : null}. Test token — no monetary value.</span>
+          </Notice>
+        ) : isBuilt ? (
+          <BuiltBanner address={address} submitter={built.data!.submitter} />
+        ) : isFactory.data === false && (built.isSuccess || !buildRegistryContract) ? (
+          <Notice tone="warn" role="alert" data-testid="not-factory-warning">
+            This contract was not created by the ASDT token factory. Treat it with caution.
+          </Notice>
+        ) : null}
+      </Dashboard>
+    </TokenProvider>
   );
 }
 
 function BuiltBanner({ address, submitter }: { address: Address; submitter: Address }) {
   const report = useBuildReport(address);
   return (
-    <details data-testid="built-badge" className="group rounded-xl border border-line bg-surface px-4 py-3 text-sm">
-      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent">Built with AI</span>
-        <span className="text-ink-3">
-          Written by a team member with an AI agent, submitted by <span className="font-mono">{short(submitter)}</span>.
+    <details data-testid="built-badge" className="group rounded-tile bg-surface text-[15px]">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-2 rounded-tile px-5 py-4 focus-visible:outline-2 focus-visible:outline-ink">
+        <Tag>Built with AI</Tag>
+        <span className="text-ink-2">
+          Written by a team member with an AI agent, submitted by <span className="font-mono text-sm">{short(submitter)}</span>.
         </span>
-        <span className="ml-auto text-xs text-ink-3">
-          {report.data ? (report.data.eligible ? "All checks pass" : "Some checks fail") : "Checking…"} · <span className="group-open:hidden">Show</span><span className="hidden group-open:inline">Hide</span> report
+        <span className="ml-auto text-ink-2">
+          {report.data ? (report.data.eligible ? "All checks pass" : "Some checks fail") : "Checking…"} · <span className="underline underline-offset-4"><span className="group-open:hidden">Show</span><span className="hidden group-open:inline">Hide</span> report</span>
         </span>
       </summary>
-      {report.data && <div className="mt-3"><ReportCard items={report.data.items} /></div>}
+      {report.data && <div className="px-2 pb-2"><ReportCard items={report.data.items} /></div>}
     </details>
   );
 }

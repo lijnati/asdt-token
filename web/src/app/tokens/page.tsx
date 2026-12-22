@@ -1,29 +1,41 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 
-import { Header } from "@/components/Header";
+import { Pic } from "@/components/landing/bits";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Page, Stage, StageTitle } from "@/components/Stage";
 import { TokenGallery } from "@/components/TokenGallery";
+import { ButtonLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = { title: "Community tokens · ASDT" };
+
+/** A few of the first ones, thrown in the air. The list below is the live one. */
+const LOOSE = [
+  ["ynwa", "right-[4%] -bottom-10 size-40 -rotate-8 sm:size-56"],
+  ["lc", "right-[27%] bottom-24 hidden size-28 rotate-14 lg:block"],
+  ["wawi", "right-[36%] -bottom-14 hidden size-36 -rotate-14 lg:block"],
+  ["csec", "right-[8%] top-28 hidden size-20 rotate-12 blur-[1.5px] md:block"],
+];
 
 export default function TokensPage() {
   return (
     <>
-      <Header active="/tokens" />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent">Community</p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-[30px]">Tokens made by the team</h1>
-          </div>
-          <Link href="/create" className="inline-flex h-11 w-fit items-center rounded-xl bg-ink px-4 text-sm font-medium text-canvas hover:bg-white">Create a token</Link>
+      <Stage active="/tokens" sky="dusk" className="min-h-[430px] max-md:pb-44">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-[5]">
+          {LOOSE.map(([name, place]) => (
+            <span key={name} className={`absolute drop-shadow-[0_16px_18px_rgb(24_22_90/0.35)] ${place}`}><Pic name={name} /></span>
+          ))}
         </div>
+        <div className="max-w-[560px]">
+          <StageTitle label="Community" title="Tokens made by the team" />
+          <ButtonLink href="/create" className="mt-8">Create a token</ButtonLink>
+        </div>
+      </Stage>
+      <Page>
         <Suspense>
           <TokenGallery />
         </Suspense>
-      </main>
+      </Page>
       <SiteFooter />
     </>
   );

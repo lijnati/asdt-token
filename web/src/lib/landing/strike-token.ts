@@ -1,6 +1,6 @@
 /**
  * Draws a token like the ones in public/landing from a single letter: a height map (rounded slab, sunk field, raised
- * letter) under one light, in TokenAvatar's colors. The hue comes from the symbol, as there is no address yet.
+ * letter) under one light. The hue comes from the seed: the address of a real token, the symbol of one that isn't created yet.
  */
 type Rgb = [number, number, number];
 type Slab = { size: number; height: Float32Array; alpha: Float32Array };
@@ -57,27 +57,29 @@ function makeSlab(size: number): Slab {
   return { size, height, alpha };
 }
 
-let slab: Slab | undefined;
+const slabs = new Map<number, Slab>();
 
-export function strikeToken(canvas: HTMLCanvasElement, symbol: string) {
+export function strikeToken(canvas: HTMLCanvasElement, symbol: string, seed = symbol) {
   const size = canvas.width;
   const to = canvas.getContext("2d");
   const scratch = document.createElement("canvas");
   scratch.width = scratch.height = size;
   const pen = scratch.getContext("2d", { willReadFrequently: true });
   if (!to || !pen) return;
-  if (slab?.size !== size) slab = makeSlab(size);
+  const slab = slabs.get(size) ?? makeSlab(size);
+  slabs.set(size, slab);
+  const letter = ([...symbol.trim()][0] ?? "?").toUpperCase();
 
   let hue = 0;
-  for (const ch of symbol.toLowerCase()) hue = (hue * 31 + ch.charCodeAt(0)) >>> 0;
+  for (const ch of seed.toLowerCase()) hue = (hue * 31 + ch.charCodeAt(0)) >>> 0;
   hue %= 360;
   const from = hsl(hue, 0.7, 0.72);
   const until = hsl((hue + 40) % 360, 0.6, 0.48);
 
   pen.font = `600 ${size * 0.56}px ${getComputedStyle(canvas).fontFamily}`;
   pen.textAlign = "center";
-  const box = pen.measureText(symbol[0]);
-  pen.fillText(symbol[0], size / 2, size / 2 + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2);
+  const box = pen.measureText(letter);
+  pen.fillText(letter, size / 2, size / 2 + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2);
   const px = pen.getImageData(0, 0, size, size).data;
   const ink = new Float32Array(size * size);
   for (let i = 0; i < ink.length; i++) ink[i] = px[i * 4 + 3] / 255;

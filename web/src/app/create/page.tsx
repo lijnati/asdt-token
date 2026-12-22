@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
 
 import { CreateTokenForm } from "@/components/CreateTokenForm";
-import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Page, Stage, StageTitle } from "@/components/Stage";
+import { targetChain } from "@/lib/config/chains";
 
 export const metadata: Metadata = { title: "Create a token · ASDT" };
 
 export default function CreatePage() {
   return (
     <>
-      <Header active="/create" />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-        <div className="mb-8">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent">Token studio</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-[30px]">Create your own ERC-20</h1>
-          <p className="mt-1.5 max-w-xl text-sm text-ink-3">Pick a name, symbol and supply. One transaction deploys an audited OpenZeppelin token with a fixed supply — no code required.</p>
-        </div>
+      <Stage active="/create">
+        <StageTitle label="Token studio" title={<>Create your own <span className="whitespace-nowrap">ERC-20</span></>}>
+          Pick a name, symbol and supply. One transaction deploys an audited OpenZeppelin token with a fixed supply — no code required.
+        </StageTitle>
         <CreateTokenForm />
-      </main>
+      </Stage>
+      <Page>
+        <p className="mx-auto max-w-[40em] px-3 pt-10 text-center text-[15px] text-ink-3">
+          Community tokens are for learning and testing on {targetChain.name}. They have no monetary value and aren&apos;t endorsed by ASDT.
+        </p>
+      </Page>
       <SiteFooter />
     </>
   );

@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AgentKit } from "@/components/landing/AgentKit";
@@ -35,8 +35,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
 };
-
-export const viewport: Viewport = { themeColor: "#1a55c9", colorScheme: "light" };
 
 const FACTS = ["ERC-20 standard", "Sepolia test network", "OpenZeppelin 5", "No platform fee", "No owner", "No mint button", "Works with MetaMask", "Open to anyone"];
 const STRIP_COPIES = 4; // the strip slides by half its width, so it needs an even number, wider than the screen
