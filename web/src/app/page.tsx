@@ -24,7 +24,7 @@ import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
   title: "ASDT: make a token of your own",
-  description: "Make a real ERC-20 token on a test network in one transaction. A learning project by the CSEC-ASTU Blockchain Team.",
+  description: "Make a real ERC-20 token on a test network in one transaction. Made for learning.",
 };
 
 const FACTS = ["ERC-20 standard", "Sepolia test network", "OpenZeppelin 5", "No platform fee", "No owner", "No mint button", "Works with MetaMask", "Open to anyone"];
@@ -146,7 +146,7 @@ export default function Landing() {
       <footer className="wrap">
         <div>
           <Link className="brand" href="/"><LogoMark className="" /> ASDT</Link>
-          <p>Made by the CSEC-ASTU Blockchain Team for learning. A testnet token with no monetary value, not an official university currency.</p>
+          <p>Made for learning. A testnet token with no monetary value, not an official university currency.</p>
           {env.tokenAddress && (
             <p className="contract">
               Contract {explorer ? <a href={explorer} target="_blank" rel="noreferrer">{shortAddress(env.tokenAddress, 6)}</a> : shortAddress(env.tokenAddress, 6)}

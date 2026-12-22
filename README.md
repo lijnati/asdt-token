@@ -269,9 +269,3 @@ Two things to know:
 ## License
 
 Released under the [MIT License](LICENSE).
-
----
-
-<div align="center">
-<sub>Built by the CSEC-ASTU Blockchain Team for learning.</sub>
-</div>
