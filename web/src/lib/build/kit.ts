@@ -167,7 +167,7 @@ function agentInstructions(spec: BuildSpec) {
   const teach =
     spec.mode === "learn"
       ? `## How to work with me
-I'm a member of the ASTU blockchain team and I'm **learning**. Before each step, explain in 2–4 sentences what you're about to do and why (Solidity concepts, OpenZeppelin building blocks, what a test proves). After each milestone, stop and summarise what I should understand before we continue.`
+I'm **learning** how smart contracts work. Before each step, explain in 2–4 sentences what you're about to do and why (Solidity concepts, OpenZeppelin building blocks, what a test proves). After each milestone, stop and summarise what I should understand before we continue.`
       : `## How to work with me
 Work efficiently: short explanations, but stop after each milestone and summarise what changed.`;
   return `# Project: ${spec.name} (${spec.symbol}) — ERC-20 on Sepolia

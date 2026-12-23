@@ -6,6 +6,7 @@ import { strToU8, zipSync } from "fflate";
 import { generateKit, kitRoot } from "@/lib/build/kit";
 import { AGENTS, contractName, DEFAULT_SPEC, FEATURE_INFO, needsOwner, validateSpec, type BuildSpec } from "@/lib/build/spec";
 
+import { AgentLogo } from "../AgentLogo";
 import { Page, Stage, StageTitle } from "../Stage";
 import { TokenCoin } from "../TokenCoin";
 import { Button, ButtonLink, Card, CardHeader, cx, Field, segment, segments } from "../ui/primitives";
@@ -62,12 +63,12 @@ export function BuildWizard() {
             <div className="flex flex-col gap-6 p-5 sm:p-6">
               <fieldset>
                 <legend className="mb-2.5 text-[15px] text-ink">AI agent</legend>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup">
+                <div className="grid gap-2 min-[375px]:grid-cols-2 md:max-lg:grid-cols-4" role="radiogroup">
                   {AGENTS.map((a) => (
                     <button key={a.id} type="button" role="radio" aria-checked={spec.agent === a.id} onClick={() => set({ agent: a.id })}
-                      className={cx("min-h-12 rounded-cell px-3 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+                      className={cx("flex min-h-12 items-center gap-2 rounded-cell px-2 text-left text-sm whitespace-nowrap sm:gap-2.5 sm:px-3 sm:text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
                         spec.agent === a.id ? "bg-[#06120d] text-white" : "bg-surface text-ink-2 hover:bg-surface-2 hover:text-ink")}>
-                      {a.label}
+                      <AgentLogo id={a.id} />{a.label}
                     </button>
                   ))}
                 </div>
