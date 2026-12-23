@@ -54,7 +54,7 @@ Choose a name, symbol and supply, then sign one transaction. The factory deploys
 
 ### Build one with an AI agent
 
-Pick from a safe set of features: burnable, permit, capped minting, pausable and votes. The app generates a starter kit in your browser for Claude Code, Cursor, Antigravity or OpenCode. It includes a Hardhat project, a specification, step-by-step prompts, a security checklist, and an acceptance test the agent has to pass.
+Pick from a safe set of features: burnable, permit, capped minting, pausable and votes. The app generates a starter kit in your browser for Claude Code, Grok Build (formerly Cursor), Antigravity or OpenCode. It includes a Hardhat project, a specification, step-by-step prompts, a security checklist, and an acceptance test the agent has to pass.
 
 <img src="docs/images/build.webp" alt="Build page with token options on the left and the generated agent instructions on the right" width="100%">
 

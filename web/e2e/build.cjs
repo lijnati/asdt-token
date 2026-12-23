@@ -75,8 +75,8 @@ async function deployFixture(file) {
   const specPath = path.join(OUT, "asdt-build.json");
   fs.writeFileSync(specPath, JSON.stringify(spec));
 
-  await page.getByRole("radio", { name: "Cursor" }).click();
-  check("cursor tab shows .mdc rules", (await page.getByTestId("kit-preview").innerText()).startsWith("---\ndescription"));
+  await page.getByRole("radio", { name: "Grok Build" }).click();
+  check("Grok Build tab shows .mdc rules", (await page.getByTestId("kit-preview").innerText()).startsWith("---\ndescription"));
 
   // ---- /build/submit: bad token
   await page.goto(BASE + "/build/submit");

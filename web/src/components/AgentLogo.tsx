@@ -1,7 +1,7 @@
 import type { AgentId } from "@/lib/build/spec";
 
 // Unmodified files from each maker's brand page or repository. Claude Code's official logo is the Claude spark plus its name.
-// Cursor and OpenCode ship with their own background; the other two get some padding on the white tile.
+// Grok Build (cursor.svg, its logo since before the rename) and OpenCode ship with their own background; the other two get some padding on the white tile.
 const PADDED: Partial<Record<AgentId, string>> = { "claude-code": "p-[3px]", antigravity: "p-px" };
 
 /** Decorative: always shown next to the agent's name. */
