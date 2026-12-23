@@ -268,4 +268,4 @@ Two things to know:
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). The AI agent logos in `web/public/agents` are trademarks of their owners and are not covered by it.
