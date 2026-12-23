@@ -4,7 +4,8 @@ export type AgentId = "claude-code" | "cursor" | "antigravity" | "opencode";
 
 export const AGENTS: { id: AgentId; label: string; file: string; launch: string }[] = [
   { id: "claude-code", label: "Claude Code", file: "CLAUDE.md", launch: "claude" },
-  { id: "cursor", label: "Cursor", file: ".cursor/rules/asdt-token.mdc", launch: "cursor ." },
+  // Cursor was renamed Grok Build on 30 Nov 2026. It still reads .cursor/rules; the id stays so kits made before the rename keep working.
+  { id: "cursor", label: "Grok Build", file: ".cursor/rules/asdt-token.mdc", launch: "Open the folder in Grok Build" },
   { id: "antigravity", label: "Antigravity", file: "AGENTS.md", launch: "Open the folder in Antigravity" },
   { id: "opencode", label: "OpenCode", file: "AGENTS.md", launch: "opencode" },
 ];

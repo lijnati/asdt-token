@@ -54,7 +54,7 @@ export function BuildWizard() {
         </div>
         <div className="lg:max-w-[70%]">
           <StageTitle label="Build with AI" title={<>Write your own <span className="whitespace-nowrap">ERC-20</span> with an AI coding agent</>}>
-            Design a token, download a starter kit made for Claude Code, Cursor, Antigravity or OpenCode, and build it yourself — with tests, a security review and a Sepolia deployment. Then submit it to earn a “Built with AI” badge.
+            Design a token, download a starter kit made for Claude Code, Grok Build (formerly Cursor), Antigravity or OpenCode, and build it yourself — with tests, a security review and a Sepolia deployment. Then submit it to earn a “Built with AI” badge.
           </StageTitle>
         </div>
         <div className="mt-10 grid gap-3.5 lg:grid-cols-[1fr_1.1fr]">
